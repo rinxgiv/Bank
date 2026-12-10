@@ -1,5 +1,6 @@
 package transfers;
 
+import com.google.inject.Singleton;
 import transactions.Transaction;
 
 import java.util.ArrayList;
@@ -7,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+@Singleton
 public class TransferLoggerService {
 
     private final List<Transaction> transactions = new ArrayList<>();

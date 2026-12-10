@@ -1,18 +1,23 @@
 package serializers;
 
 import Account.BankAccount;
+import com.google.inject.Singleton;
 import com.thoughtworks.xstream.XStream;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Singleton
 public class AccountNumberXmlSerializer implements Serializer {
 
-    private final XStream xStream = new XStream();
+    private final XStream xStream = createXStream();
 
-    public AccountNumberXmlSerializer() {
+    private static XStream createXStream() {
+        XStream xStream = new XStream();
         xStream.alias("account", AccountNumber.class);
         xStream.alias("accounts", List.class);
+
+        return xStream;
     }
 
     @Override

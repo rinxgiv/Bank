@@ -1,21 +1,21 @@
 package accounts.services;
 
 import Account.BankAccount;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import factory.BankAccountFactory;
 import people.Owner;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@Singleton
 public class BankAccountService implements IBankAccountService {
 
-    private final BankAccountFactory bankAccountFactory;
+    @Inject
+    private BankAccountFactory bankAccountFactory;
 
     private final List<BankAccount> bankAccounts = new ArrayList<>();
-
-    public BankAccountService(BankAccountFactory bankAccountFactory) {
-        this.bankAccountFactory = bankAccountFactory;
-    }
 
     @Override
     public BankAccount createCurrentAccount(Owner owner, double balance) {

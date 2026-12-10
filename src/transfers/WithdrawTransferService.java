@@ -3,20 +3,20 @@ package transfers;
 import Account.BankAccount;
 import Account.BusinessAccount;
 import Account.StudentAccount;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import factory.TransactionFactory;
 
+@Singleton
 public class WithdrawTransferService {
 
     private static final double BUSINESS_ACCOUNT_SERVICE_FEE = 0.01;
 
-    private final TransferLoggerService transferLoggerService;
+    @Inject
+    private TransferLoggerService transferLoggerService;
 
-    private final TransactionFactory transactionFactory;
-
-    public WithdrawTransferService(TransferLoggerService transferLoggerService, TransactionFactory transactionFactory) {
-        this.transferLoggerService = transferLoggerService;
-        this.transactionFactory = transactionFactory;
-    }
+    @Inject
+    private TransactionFactory transactionFactory;
 
     public void withdraw(BankAccount account, double amount) {
         double newBalance = account.getBalance() - amount;

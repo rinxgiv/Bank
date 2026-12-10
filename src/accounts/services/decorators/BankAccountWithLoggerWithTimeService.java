@@ -1,14 +1,11 @@
 package accounts.services.decorators;
 
-import accounts.services.IBankAccountService;
+import com.google.inject.Singleton;
 
 import java.time.LocalTime;
 
+@Singleton
 public class BankAccountWithLoggerWithTimeService extends BankAccountWithLoggerService {
-
-    public BankAccountWithLoggerWithTimeService(IBankAccountService bankAccountService) {
-        super(bankAccountService);
-    }
 
     @Override
     protected void logStart() {

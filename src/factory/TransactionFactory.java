@@ -2,12 +2,14 @@ package factory;
 
 import Account.BankAccount;
 import Account.Mena;
+import com.google.inject.Singleton;
 import transactions.Transaction;
 import transactions.TransactionType;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+@Singleton
 public class TransactionFactory {
 
     public Transaction createDeposit(BankAccount to, double amount) {

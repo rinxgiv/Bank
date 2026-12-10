@@ -7,27 +7,26 @@ import Account.Mena;
 import Account.SavingAccount;
 import Account.StudentAccount;
 import accounts.services.AccountNumberGenerator;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import notifiers.Notifiers;
 import people.Owner;
 
 import java.util.UUID;
 
+@Singleton
 public class BankAccountFactory {
 
-    private final AccountNumberGenerator accountNumberGenerator;
+    private static final Mena DEFAULT_MENA = Mena.CZK;
 
-    private final Notifiers notifier;
+    @Inject
+    private AccountNumberGenerator accountNumberGenerator;
 
-    private final Mena defaultMena;
-
-    public BankAccountFactory(AccountNumberGenerator accountNumberGenerator, Notifiers notifier, Mena defaultMena) {
-        this.accountNumberGenerator = accountNumberGenerator;
-        this.notifier = notifier;
-        this.defaultMena = defaultMena;
-    }
+    @Inject
+    private Notifiers notifier;
 
     public CurrentAccount createCurrentAccount(Owner owner, double balance) {
-        return createCurrentAccount(owner, balance, defaultMena);
+        return createCurrentAccount(owner, balance, DEFAULT_MENA);
     }
 
     public CurrentAccount createCurrentAccount(Owner owner, double balance, Mena mena) {
@@ -37,7 +36,7 @@ public class BankAccountFactory {
     }
 
     public StudentAccount createStudentAccount(Owner owner, double balance, String school) {
-        return createStudentAccount(owner, balance, school, defaultMena);
+        return createStudentAccount(owner, balance, school, DEFAULT_MENA);
     }
 
     public StudentAccount createStudentAccount(Owner owner, double balance, String school, Mena mena) {
@@ -47,7 +46,7 @@ public class BankAccountFactory {
     }
 
     public SavingAccount createSavingAccount(Owner owner) {
-        return createSavingAccount(owner, defaultMena);
+        return createSavingAccount(owner, DEFAULT_MENA);
     }
 
     public SavingAccount createSavingAccount(Owner owner, Mena mena) {
@@ -57,7 +56,7 @@ public class BankAccountFactory {
     }
 
     public BusinessAccount createBusinessAccount(Owner owner, double balance) {
-        return createBusinessAccount(owner, balance, defaultMena);
+        return createBusinessAccount(owner, balance, DEFAULT_MENA);
     }
 
     public BusinessAccount createBusinessAccount(Owner owner, double balance, Mena mena) {

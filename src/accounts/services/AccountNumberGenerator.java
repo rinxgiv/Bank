@@ -1,5 +1,7 @@
 package accounts.services;
 
+import com.google.inject.Singleton;
+
 import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
@@ -7,17 +9,15 @@ import java.util.Set;
 /**
  * Generuje unikátní česká čísla účtů s kontrolou modulo 11 a kódem banky (např. 1234567890/0800).
  */
+@Singleton
 public class AccountNumberGenerator {
 
     private static final int[] WEIGHTS = {6, 3, 7, 9, 10, 5, 8, 4, 2, 1};
 
-    private final String bankCode;
+    private static final String BANK_CODE = "0800";
+
     private final Random random = new Random();
     private final Set<String> issuedNumbers = new HashSet<>();
-
-    public AccountNumberGenerator(String bankCode) {
-        this.bankCode = bankCode;
-    }
 
     public String generate() {
         String number;
@@ -25,7 +25,7 @@ public class AccountNumberGenerator {
             number = generateBaseNumber();
         } while (!issuedNumbers.add(number));
 
-        return number + "/" + bankCode;
+        return number + "/" + BANK_CODE;
     }
 
     private String generateBaseNumber() {

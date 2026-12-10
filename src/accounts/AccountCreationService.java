@@ -1,19 +1,19 @@
 package accounts;
 
 import Account.BankAccount;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import notifiers.Notifiers;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
+@Singleton
 public class AccountCreationService {
 
-    private final Notifiers notifier;
-
-    public AccountCreationService(Notifiers notifier) {
-        this.notifier = notifier;
-    }
+    @Inject
+    private Notifiers notifier;
 
     public record AccountRequest(String accountType, Supplier<? extends BankAccount> creator) {
     }

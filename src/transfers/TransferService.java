@@ -3,24 +3,23 @@ package transfers;
 import Account.BankAccount;
 import Account.BusinessAccount;
 import currency.ExchangeRateService;
+import com.google.inject.Inject;
+import com.google.inject.Singleton;
 import factory.TransactionFactory;
 
+@Singleton
 public class TransferService {
 
     private static final double BUSINESS_ACCOUNT_TRANSFER_FEE = 0.003;
 
-    private final TransferLoggerService transferLoggerService;
+    @Inject
+    private TransferLoggerService transferLoggerService;
 
-    private final TransactionFactory transactionFactory;
+    @Inject
+    private TransactionFactory transactionFactory;
 
-    private final ExchangeRateService exchangeRateService;
-
-    public TransferService(TransferLoggerService transferLoggerService, TransactionFactory transactionFactory,
-                           ExchangeRateService exchangeRateService) {
-        this.transferLoggerService = transferLoggerService;
-        this.transactionFactory = transactionFactory;
-        this.exchangeRateService = exchangeRateService;
-    }
+    @Inject
+    private ExchangeRateService exchangeRateService;
 
     public void transfer(BankAccount from, BankAccount to, double amount) {
         if (from == null || to == null) {

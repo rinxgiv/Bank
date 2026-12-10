@@ -1,10 +1,12 @@
 package serializers;
 
 import Account.BankAccount;
+import com.google.inject.Singleton;
 
 /**
  * Ruční JSON serializace bez knihovny; serializeAll používá výchozí implementaci ze Serializer.
  */
+@Singleton
 public class AccountNumberJsonSerializer implements Serializer {
 
     @Override
