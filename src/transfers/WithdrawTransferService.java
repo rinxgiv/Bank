@@ -6,6 +6,8 @@ import Account.StudentAccount;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import factory.TransactionFactory;
+import transactions.TransactionEvent;
+import transactions.TransactionType;
 
 @Singleton
 public class WithdrawTransferService {
@@ -17,6 +19,9 @@ public class WithdrawTransferService {
 
     @Inject
     private TransactionFactory transactionFactory;
+
+    @Inject
+    private TransferService transferService;
 
     public void withdraw(BankAccount account, double amount) {
         double newBalance = account.getBalance() - amount;
@@ -35,6 +40,8 @@ public class WithdrawTransferService {
         account.setBalance(newBalance);
 
         transferLoggerService.log(transactionFactory.createWithdraw(account, amount, serviceFee));
+
+        transferService.notifyObservers(new TransactionEvent(TransactionType.WITHDRAW, account, amount, newBalance));
     }
 
     private int getWithDrawLimit(BankAccount account) {

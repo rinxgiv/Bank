@@ -6,9 +6,16 @@ import currency.ExchangeRateService;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import factory.TransactionFactory;
+import observers.Observer;
+import observers.Subject;
+import transactions.TransactionEvent;
+import transactions.TransactionType;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Singleton
-public class TransferService {
+public class TransferService implements Subject<TransactionEvent> {
 
     private static final double BUSINESS_ACCOUNT_TRANSFER_FEE = 0.003;
 
@@ -20,6 +27,25 @@ public class TransferService {
 
     @Inject
     private ExchangeRateService exchangeRateService;
+
+    private final List<Observer<TransactionEvent>> observers = new ArrayList<>();
+
+    @Override
+    public void subscribe(Observer<TransactionEvent> observer) {
+        observers.add(observer);
+    }
+
+    @Override
+    public void unsubscribe(Observer<TransactionEvent> observer) {
+        observers.remove(observer);
+    }
+
+    @Override
+    public void notifyObservers(TransactionEvent event) {
+        for (Observer<TransactionEvent> observer : observers) {
+            observer.update(event);
+        }
+    }
 
     public void transfer(BankAccount from, BankAccount to, double amount) {
         if (from == null || to == null) {
@@ -50,6 +76,8 @@ public class TransferService {
         to.setBalance(to.getBalance() + received);
 
         transferLoggerService.log(transactionFactory.createTransfer(from, to, amount, fee));
+
+        notifyObservers(new TransactionEvent(TransactionType.TRANSFER, from, amount, from.getBalance()));
     }
 
 }

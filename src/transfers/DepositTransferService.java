@@ -5,6 +5,8 @@ import Account.StudentAccount;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 import factory.TransactionFactory;
+import transactions.TransactionEvent;
+import transactions.TransactionType;
 
 @Singleton
 public class DepositTransferService {
@@ -16,6 +18,9 @@ public class DepositTransferService {
 
     @Inject
     private TransactionFactory transactionFactory;
+
+    @Inject
+    private TransferService transferService;
 
     public void deposit(BankAccount bankAccount, double amount) {
         double newBalance = bankAccount.getBalance() + amount;
@@ -29,6 +34,8 @@ public class DepositTransferService {
         bankAccount.setBalance(newBalance);
 
         transferLoggerService.log(transactionFactory.createDeposit(bankAccount, amount));
+
+        transferService.notifyObservers(new TransactionEvent(TransactionType.DEPOSIT, bankAccount, amount, newBalance));
     }
 
 }
