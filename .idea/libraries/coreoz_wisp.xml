@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="coreoz.wisp" type="repository">
+    <properties maven-id="com.coreoz:wisp:2.5.0" />
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/lib/wisp-2.5.0.jar!/" />
+      <root url="jar://$PROJECT_DIR$/lib/slf4j-api-2.0.16.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
